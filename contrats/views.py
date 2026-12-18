@@ -2360,6 +2360,9 @@ def generer_contrat_pdf(request, pk):
         from django.http import HttpResponse
         response = HttpResponse(pdf_buffer.getvalue(), content_type='application/pdf')
         response['Content-Disposition'] = f'attachment; filename="contrat_{contrat.numero_contrat}.pdf"'
+        response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response['Pragma'] = 'no-cache'
+        response['Expires'] = '0'
         
         messages.success(request, f'PDF du contrat {contrat.numero_contrat} généré avec succès!')
         return response
@@ -2445,6 +2448,7 @@ def generer_resiliation_contrat_pdf(request, pk):
         return redirect('contrats:detail', pk=pk)
 
 
+@login_required
 def contrats_dashboard(request):
     """
     Dashboard principal des contrats avec vue d'ensemble et accès contextuel aux listes

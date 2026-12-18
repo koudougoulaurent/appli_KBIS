@@ -167,6 +167,9 @@ def generer_pdf_contrat_kbis(request, contrat_id):
         # Créer la réponse HTTP
         response = HttpResponse(pdf_file, content_type='application/pdf')
         response['Content-Disposition'] = f'attachment; filename="contrat_kbis_{contrat.numero_contrat}.pdf"'
+        response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response['Pragma'] = 'no-cache'
+        response['Expires'] = '0'
         
         return response
         

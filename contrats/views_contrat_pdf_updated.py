@@ -38,6 +38,9 @@ def generer_contrat_pdf_updated(request, pk):
         # Créer la réponse HTTP avec le PDF
         response = HttpResponse(pdf_buffer.getvalue(), content_type='application/pdf')
         response['Content-Disposition'] = f'attachment; filename="contrat_{contrat.numero_contrat}_updated.pdf"'
+        response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response['Pragma'] = 'no-cache'
+        response['Expires'] = '0'
         
         messages.success(request, f'PDF du contrat {contrat.numero_contrat} généré avec succès!')
         return response
