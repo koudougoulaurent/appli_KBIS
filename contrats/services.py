@@ -569,7 +569,7 @@ Profession <b>{locataire_profession}</b> adresse : <b>{locataire_adresse}</b> Te
         from core.utils import format_currency_fcfa
         caution_montant = format_currency_fcfa(caution_montant_value)
         
-        elements.append(Paragraph(f"<b>KBIS IMMOBILIER</b> reconnait avoir reçu la somme <b>{caution_montant}</b>", self.styles['CustomBody']))
+        elements.append(Paragraph(f"<b>KBIS SARL</b> reconnait avoir reçu la somme <b>{caution_montant}</b>", self.styles['CustomBody']))
         elements.append(Paragraph(f"Représentant <b>{mois_caution_texte} Mois de caution</b>.", self.styles['CustomBody']))
         elements.append(Spacer(1, 6))
         
@@ -606,7 +606,7 @@ Profession <b>{locataire_profession}</b> adresse : <b>{locataire_adresse}</b> Te
         mois_pluriel = "mois" if nombre_mois_avance > 1 else "mois"
         
         elements.append(Paragraph(f"Le paiement mensuel du loyer commence à partir du début du mois de <b>{mois_debut}</b> en fonction de l'avance versée (<b>{avance_montant_affichage}</b> pour <b>{nombre_mois_avance} {mois_pluriel}</b>)", self.styles['CustomBody']))
-        elements.append(Paragraph(f"<b>{civilité} {locataire_nom} {locataire_prenom}</b> s'engage à payer au plus tard le <b>03 du mois suivant</b>", self.styles['CustomBody']))
+        elements.append(Paragraph(f"<b>{civilité} {locataire_nom} {locataire_prenom}</b> s'engage à payer au plus tard le <b>05 de chaque mois</b>", self.styles['CustomBody']))
         elements.append(Spacer(1, 6))
         
         return elements
@@ -728,7 +728,7 @@ Le paiement mensuel du loyer de <b>{self.contrat.get_loyer_mensuel_formatted()}<
 
 En cas de retard de payement du loyer supérieur à un mois. Je m'engage à payer leur correspondant à la place du locataire dans un délai d'une semaine dès que je serai avise du retard de payement. Ma responsabilité est limitée à six mois (06) mois de loyer, soit la somme de <b>{responsabilite_formatted}</b>
 
-Le paiement sera effectué auprès de l'agence <b>KBIS IMMOBILIER</b> au secteur 26 PISSY. Situé sur la route du CMA DE PISSY tel : <b>+226 79.18.32.32./70.20.64.91/79.18.39.39/66..66.45.60</b>
+Le paiement sera effectué auprès de la société <b>KBIS SARL</b> au BP 440 Ouaga Pissy 10050 Ouagadougou. Tel : <b>+226 70 20 64 91 / 79 18 32 32</b>
 
 Si en fin de Contrat, cette garantie a été utilisé, et si toute ou une partie de la caution doit être restitué au locataire après remise en état de la maison, elle sera remboursée à <b>{civilite_garant} {garant_nom}</b> (Personnes garante) du payement des loyers de <b>{civilite_locataire} {self.contrat.locataire.nom.upper()} {self.contrat.locataire.prenom.upper()}</b> Jusqu'à concurrence des sommes qu'elle aura versées et le reste sera remboursés au locataire.
 
@@ -752,7 +752,7 @@ Merci pour votre compréhension"""
         elements.append(Spacer(1, 3))
         
         # Texte d'engagement - INFORMATIONS DYNAMIQUES EN GRAS
-        engagement_text = f"""Je soussigné(e) <b>{self.contrat.locataire.nom.upper()} {self.contrat.locataire.prenom.upper()}</b> reconnait avoir loué une maison, avec l'agence <b>KBIS IMMOBILIER</b> le <b>{self.contrat.date_signature.strftime('%d/%m/%Y')}</b> Et je m'engage à respecter le délai du payement de mon loyer prévu au plus tard le <b>03 du mois</b>, je reconnais que la réfection des différents points cites ci-dessus sont à ma charge au moment de libérer la maison.
+        engagement_text = f"""Je soussigné(e) <b>{self.contrat.locataire.nom.upper()} {self.contrat.locataire.prenom.upper()}</b> reconnait avoir loué une maison, avec la société <b>KBIS SARL</b> le <b>{self.contrat.date_signature.strftime('%d/%m/%Y')}</b> Et je m'engage à respecter le délai du payement de mon loyer prévu au plus tard le <b>05 de chaque mois</b>, je reconnais que la réfection des différents points cites ci-dessus sont à ma charge au moment de libérer la maison.
 
 <b>Lu et approuvé bon pour accord</b>"""
         
@@ -1767,7 +1767,7 @@ class RecuCautionPDFService:
             ['', ''],  # Lignes de signature
             ['', ''],  # Lignes de signature supplémentaires
             [f"{self.contrat.locataire.nom} {self.contrat.locataire.prenom}", 
-             f"{self.config_entreprise.nom_entreprise if self.config_entreprise else 'KBIS IMMOBILIER'}"],
+             f"{self.config_entreprise.nom_entreprise if self.config_entreprise else 'KBIS SARL'}"],
             ['Date : _________________', 'Date : _________________']
         ]
         

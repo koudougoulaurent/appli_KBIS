@@ -105,7 +105,7 @@ class ContratKbis(models.Model):
     )
     paiement_echeance = models.CharField(
         max_length=50,
-        default="03 du mois suivant",
+        default="05 de chaque mois",
         verbose_name=_("Échéance de paiement")
     )
     

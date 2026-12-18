@@ -60,7 +60,7 @@ def creer_contrat_kbis(request, contrat_id):
                     propriete_adresse=request.POST.get('propriete_adresse', ''),
                     caution_montant=calculer_caution_automatique(contrat.loyer_mensuel),
                     paiement_debut_mois=request.POST.get('paiement_debut_mois', get_paiement_debut_mois_actuel()),
-                    paiement_echeance=request.POST.get('paiement_echeance', '03 du mois suivant'),
+                    paiement_echeance=request.POST.get('paiement_echeance', '05 de chaque mois'),
                     delai_annulation=int(request.POST.get('delai_annulation', 48)),
                     preavis_resiliation_locataire=request.POST.get('preavis_resiliation_locataire', 'un mois'),
                     preavis_resiliation_agence=request.POST.get('preavis_resiliation_agence', 'trois mois'),
