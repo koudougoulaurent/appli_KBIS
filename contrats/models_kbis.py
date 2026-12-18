@@ -17,22 +17,22 @@ class ContratKbis(models.Model):
     # === INFORMATIONS DE L'AGENCE KBIS ===
     agence_nom = models.CharField(
         max_length=200,
-        default="KBIS IMMOBILIER",
+        default="KBIS SARL",
         verbose_name=_("Nom de l'agence")
     )
     agence_adresse = models.CharField(
         max_length=300,
-        default="secteur 26 Pissy",
+        default="BP 440 Ouaga Pissy 10050 Ouagadougou",
         verbose_name=_("Adresse de l'agence")
     )
     agence_representant = models.CharField(
         max_length=200,
-        default="M. NIKIEMA PA MAMDOU",
+        default="NIKIEMA PATINDE AMADOU",
         verbose_name=_("Représentant de l'agence")
     )
     agence_telephone = models.CharField(
         max_length=20,
-        default="70-20-64-91",
+        default="+226 70 20 64 91",
         verbose_name=_("Téléphone de l'agence")
     )
     

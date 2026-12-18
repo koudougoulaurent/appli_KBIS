@@ -477,7 +477,7 @@ class ContratPDFService:
         elements.append(Spacer(1, 3))
         
         # Informations de l'agence - INFORMATIONS DYNAMIQUES EN GRAS
-        agence_info = f"""L'Agence <b>KBIS IMMOBILIER</b> située au <b>secteur 26 Pissy</b> représentée, par <b>M. NIKIEMA P Amadou</b> Tel <b>70-20-64-91</b>"""
+        agence_info = f"""La société <b>KBIS SARL</b>, BP 440 Ouaga Pissy 10050 Ouagadougou, représentée par <b>NIKIEMA PATINDE AMADOU</b>, Tel <b>70 20 64 91 / 79 18 32 32</b>, RCCM <b>BF OUA 2022 B3778</b>, IFU <b>00177410S</b>"""
         elements.append(Paragraph(agence_info, self.styles['CustomBody']))
         elements.append(Spacer(1, 6))
         

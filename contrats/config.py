@@ -10,14 +10,17 @@
 
 # Configuration par défaut (fallback si pas de configuration en base)
 ENTREPRISE_CONFIG_DEFAUT = {
-    'nom': 'GESTIMMOB',
-    'adresse': '123 Rue de la Paix',
-    'ville': 'Paris',
-    'code_postal': '75001',
-    'pays': 'France',
-    'telephone': '01 23 45 67 89',
-    'email': 'contact@gestimmob.fr',
-    'siret': '123 456 789 00012',
+    'nom': 'KBIS SARL',
+    'adresse': 'BP 440 Ouaga Pissy',
+    'ville': 'Ouagadougou',
+    'code_postal': '10050',
+    'pays': 'Burkina Faso',
+    'telephone': '+226 70 20 64 91',
+    'telephone_2': '+226 79 18 32 32',
+    'email': 'kbissarl2022@gmail.com',
+    'representant_legal': 'NIKIEMA PATINDE AMADOU',
+    'rccm': 'BF OUA 2022 B3778',
+    'ifu': '00177410S',
 }
 
 # Configuration des PDF (styles et mise en page)
