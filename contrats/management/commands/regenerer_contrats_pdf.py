@@ -84,7 +84,8 @@ class Command(BaseCommand):
                         PDFCacheManager.invalidate_cache('contrat', contrat.id)
 
                     # Générer le PDF avec use_cache=False pour forcer la régénération
-                    service = ContratPDFService(contrat)
+                    from contrats.services_contrat_pdf_updated import ContratPDFServiceUpdated
+                    service = ContratPDFServiceUpdated(contrat)
                     pdf_buffer = service.generate_contrat_pdf(use_cache=False)
 
                     if pdf_buffer:

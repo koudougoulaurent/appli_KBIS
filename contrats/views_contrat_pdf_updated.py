@@ -11,6 +11,7 @@ from django.utils import timezone
 from core.utils import check_group_permissions
 from .models import Contrat
 from .services import ContratPDFService
+from .services_contrat_pdf_updated import ContratPDFServiceUpdated
 import logging
 
 logger = logging.getLogger(__name__)
@@ -32,7 +33,7 @@ def generer_contrat_pdf_updated(request, pk):
     
     try:
         # Générer le PDF du contrat
-        service = ContratPDFService(contrat)
+        service = ContratPDFServiceUpdated(contrat)
         pdf_buffer = service.generate_contrat_pdf(use_cache=False, user=request.user)
         
         # Créer la réponse HTTP avec le PDF

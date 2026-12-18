@@ -319,8 +319,8 @@ def ajouter_contrat(request):
             if telecharger_pdf:
                 try:
                     # Générer le PDF du contrat avec le nouveau service
-                    from .services import ContratPDFService
-                    pdf_service = ContratPDFService(contrat)
+                    from .services_contrat_pdf_updated import ContratPDFServiceUpdated
+                    pdf_service = ContratPDFServiceUpdated(contrat)
                     pdf_buffer = pdf_service.generate_contrat_pdf(use_cache=False)
                     
                     # Créer la réponse HTTP avec le PDF
@@ -446,8 +446,8 @@ def modifier_contrat(request, pk):
             if telecharger_pdf:
                 try:
                     # Régénérer le PDF du contrat avec le nouveau service
-                    from .services import ContratPDFService
-                    pdf_service = ContratPDFService(contrat)
+                    from .services_contrat_pdf_updated import ContratPDFServiceUpdated
+                    pdf_service = ContratPDFServiceUpdated(contrat)
                     pdf_buffer = pdf_service.generate_contrat_pdf(use_cache=False)
                     
                     # Créer la réponse HTTP avec le PDF
@@ -1832,8 +1832,8 @@ def imprimer_document_contrat(request, contrat_id):
     
     try:
         # Utiliser le nouveau service avec le contenu unifié
-        from .services import ContratPDFService
-        service = ContratPDFService(contrat)
+        from .services_contrat_pdf_updated import ContratPDFServiceUpdated
+        service = ContratPDFServiceUpdated(contrat)
         
         # Générer le PDF du contrat avec le nouveau contenu
         pdf_buffer = service.generate_contrat_pdf(use_cache=False)
@@ -2352,8 +2352,8 @@ def generer_contrat_pdf(request, pk):
     
     try:
         # Générer le PDF du contrat avec le service mis à jour
-        from .services import ContratPDFService
-        pdf_service = ContratPDFService(contrat)
+        from .services_contrat_pdf_updated import ContratPDFServiceUpdated
+        pdf_service = ContratPDFServiceUpdated(contrat)
         pdf_buffer = pdf_service.generate_contrat_pdf(use_cache=False, user=request.user)
         
         # Créer la réponse HTTP avec le PDF
