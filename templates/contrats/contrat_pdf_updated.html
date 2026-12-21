@@ -1,783 +1,315 @@
-{% load static %}
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
-    <title>CONTRAT DE LOCATION - {{ config.nom_entreprise }}</title>
+    <title>CONTRAT DE LOCATION - KBIS SARL</title>
     <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            margin: 0; 
-            padding: 10px; 
-            background: white;
-            line-height: 1.3;
+        @page {
+            size: A4;
+            margin: 12mm 15mm 14mm 15mm;
         }
-        
-        .header { 
-            text-align: center; 
-            margin-bottom: 15px; 
-            border-bottom: 2px solid #2c3e50;
-            padding-bottom: 10px;
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 11.5px;
+            line-height: 1.35;
+            color: #000;
         }
-        
-        .header-image { 
-            max-width: 100%; 
-            height: auto; 
-            margin-bottom: 10px;
+
+        .header {
+            text-align: center;
+            margin-bottom: 6px;
         }
-        
-        .subtitle { 
-            font-size: 18px; 
-            color: #7f8c8d; 
-            margin-bottom: 30px; 
+
+        .header-image {
+            width: 100%;
+            height: auto;
         }
-        
+
+        .header-text {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
         .document-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             text-align: center;
-            margin: 15px 0;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            text-decoration: underline;
+            margin: 6px 0 10px 0;
         }
-        
-        .location-date {
-            text-align: right;
-            margin-bottom: 15px;
-            font-style: italic;
+
+        p {
+            margin: 0 0 6px 0;
+            text-align: justify;
         }
-        
+
+        .section-title {
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 8px 0 5px 0;
+        }
+
+        .convenu {
+            font-weight: bold;
+            text-decoration: underline;
+            text-align: center;
+            margin: 8px 0;
+        }
+
+        .article-title {
+            font-weight: bold;
+            margin: 9px 0 4px 0;
+        }
+
+        .article-title .num {
+            text-decoration: underline;
+        }
+
+        ul {
+            margin: 0 0 6px 0;
+            padding-left: 22px;
+        }
+
+        li {
+            margin: 0 0 3px 0;
+            text-align: justify;
+        }
+
+        .contact-line {
+            font-weight: bold;
+            margin: 0 0 3px 30px;
+        }
+
+        .fill {
+            font-weight: bold;
+        }
+
         .page-break {
             page-break-before: always;
         }
-        
+
         .etat-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 10px 0;
-            font-size: 9px;
+            margin: 8px 0 10px 0;
+            font-size: 10.5px;
         }
-        
-        .etat-table th, .etat-table td {
-            border: 1px solid #000;
-            padding: 3px;
-            text-align: center;
+
+        .etat-table td {
+            border: 0.5px solid #000;
+            padding: 2px 4px;
+            vertical-align: top;
         }
-        
-        .etat-table th {
-            background-color: #f8f9fa;
-            font-weight: bold;
-        }
-        
-        .etat-table .numero {
-            width: 5%;
-        }
-        
-        .etat-table .description {
-            width: 60%;
-            text-align: left;
-        }
-        
-        .etat-table .status {
-            width: 8.75%;
-        }
-        
-        .status-oui {
-            background-color: #d4edda;
-        }
-        
-        .status-ok {
-            background-color: #d1ecf1;
-        }
-        
-        .status-passable {
-            background-color: #fff3cd;
-        }
-        
-        .status-non {
-            background-color: #f8d7da;
-        }
-        
-        .observation-section {
-            margin: 15px 0;
-        }
-        
+
+        .etat-table td.numero { width: 5%; text-align: center; }
+        .etat-table td.description { width: 47%; }
+        .etat-table td.choix { width: 14%; }
+        .etat-table td.case { width: 10%; }
+
         .observation-title {
             font-weight: bold;
-            margin-bottom: 5px;
+            margin: 10px 0 4px 0;
         }
-        
+
         .observation-box {
+            width: 100%;
             border: 1px solid #000;
-            height: 60px;
-            padding: 5px;
-        }
-        
-        .engagement-section {
-            margin: 15px 0;
-        }
-        
-        .engagement-title {
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        
-        .engagement-content {
-            text-align: justify;
-        }
-        
-        .approval-section {
-            text-align: center;
-            margin: 30px 0;
-        }
-        
-        .approval-text {
-            font-weight: bold;
-        }
-        
-        .guarantor-section {
-            margin: 30px 0;
-        }
-        
-        .guarantor-info {
-            background: #f8f9fa;
-            padding: 20px;
-        }
-        
-        .guarantor-details {
-            margin-bottom: 20px;
-        }
-        
-        .guarantor-responsibility {
-            margin: 20px 0;
-        }
-        
-        .financial-details {
-            margin: 20px 0;
-        }
-        
-        .payment-info {
-            margin: 20px 0;
-        }
-        
-        .reimbursement-clause {
-            margin: 20px 0;
-        }
-        
-        .document-requirement {
-            margin: 20px 0;
-            text-align: center;
-        }
-        
-        .parties-section {
-            margin: 15px 0;
-        }
-        
-        .party-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #2c3e50;
-            margin: 10px 0 5px 0;
-            text-decoration: underline;
-        }
-        
-        .party-info {
-            background: #f8f9fa;
-            padding: 10px;
-            border-radius: 3px;
-            border-left: 4px solid #3498db;
             margin-bottom: 10px;
         }
-        
-        .contract-details {
-            margin: 15px 0;
+
+        .signature-table {
+            width: 100%;
+            margin-top: 25px;
         }
-        
-        .detail-section {
-            margin: 10px 0;
-        }
-        
-        .detail-title {
-            font-size: 14px;
+
+        .signature-table td {
+            width: 50%;
             font-weight: bold;
-            color: #2c3e50;
-            margin: 8px 0 5px 0;
+            vertical-align: top;
+            height: 70px;
         }
-        
-        .detail-content {
-            background: #f8f9fa;
-            padding: 10px;
-            border-radius: 3px;
-            border: 1px solid #e9ecef;
-        }
-        
-        .financial-info {
-            background: #e8f5e8;
-            padding: 12px;
-            border-radius: 5px;
-            border: 1px solid #27ae60;
-            margin: 10px 0;
-        }
-        
-        .amount-highlight {
-            font-size: 16px;
-            font-weight: bold;
-            color: #27ae60;
-        }
-        
-        .clause-section {
-            margin: 15px 0;
-        }
-        
-        .clause-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #2c3e50;
-            margin: 10px 0 5px 0;
-        }
-        
-        .clause-content {
-            text-align: justify;
-            line-height: 1.4;
-            margin: 5px 0;
-        }
-        
-        .important-note {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            padding: 10px;
-            border-radius: 3px;
-            margin: 10px 0;
-            font-weight: bold;
-        }
-        
-        .signature-section {
-            margin: 20px 0;
-            text-align: center;
-        }
-        
-        .signature-line {
-            margin: 15px 0;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 3px;
-        }
-        
-        .signature-label {
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-        
-        body {
-            margin: 0;
-            padding: 0;
-        }
-        
+
         .footer {
-            background: white;
-            padding: 20px;
-            border-top: 2px solid #2c3e50;
-            font-size: 9px;
+            margin-top: 14px;
+            padding-top: 4px;
+            border-top: 1px solid #555;
             text-align: center;
-            line-height: 1.3;
-            margin-top: 50px;
-            margin-bottom: 0;
-        }
-        
-        .page-break {
-            page-break-before: always;
-            margin-top: 50px;
-        }
-        
-        .guarantor-section {
-            background: #f0f8ff;
-            padding: 20px;
-            border-radius: 8px;
-            border: 2px solid #3498db;
-            margin: 20px 0;
-        }
-        
-        .guarantor-title {
-            font-size: 16px;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-        
-        .guarantor-info {
-            background: white;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 10px 0;
-        }
-        
-        .guarantor-responsibility {
-            background: #ffe6e6;
-            padding: 15px;
-            border-radius: 5px;
-            border-left: 4px solid #e74c3c;
-            margin: 15px 0;
-        }
-        
-        .reimbursement-clause {
-            background: #e8f4fd;
-            padding: 15px;
-            border-radius: 5px;
-            border-left: 4px solid #3498db;
-            margin: 15px 0;
-        }
-        
-        .document-requirement {
-            background: #fff3cd;
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ffeaa7;
-            margin: 10px 0;
-            font-style: italic;
+            font-size: 8.5px;
+            color: #333;
         }
     </style>
 </head>
 <body>
-    <div class="content-wrapper">
-        <div class="header">
-            {% if image_base64 %}
-            <img src="{{ image_base64 }}" alt="En-tête KBIS" class="header-image">
-            {% else %}
-            <div class="header-text">KBIS SARL</div>
-            {% endif %}
-        </div>
-    
-    <div class="document-title">CONTRAT DE LOCATION</div>
-    
-    <div class="location-date">
-        {{ config.ville|default:"Ouagadougou" }}, le {{ contrat.date_signature|date:"d/m/Y" }}
+    <div class="header">
+        {% if image_base64 %}
+        <img src="{{ image_base64 }}" alt="En-tête KBIS" class="header-image">
+        {% else %}
+        <div class="header-text">KBIS SARL</div>
+        {% endif %}
     </div>
-    
-    <!-- Parties au contrat -->
-    <div class="parties-section">
-        <div class="party-title">Entre d'une part,</div>
-        <div class="party-info">
-            <p><strong>La société {{ config.nom_entreprise|default:"KBIS SARL" }}</strong> située au {{ config.adresse|default:"BP 440 Ouaga Pissy 10050 Ouagadougou" }} représentée par {{ config.representant_legal|default:"NIKIEMA PATINDE AMADOU" }} Tel: {{ config.telephone|default:"+226 70 20 64 91 / 79 18 32 32" }}</p>
-        </div>
-        
-        <div class="party-title">D'autre part (une copie de votre CNIB doit être jointe à la présente)</div>
-        <div class="party-info">
-            <p><strong>M. Mme, Mlle {{ contrat.locataire.nom|upper }} {{ contrat.locataire.prenom|upper }}</strong> N° CNIB {% if contrat.locataire.numero_cnib %}{{ contrat.locataire.numero_cnib }}{% else %}_____________{% endif %} Dénommé(e) le locataire</p>
-            <p>Profession: {% if contrat.locataire.profession %}{{ contrat.locataire.profession }}{% else %}_____________{% endif %}</p>
-            <p>Adresse: {% if contrat.locataire.adresse %}{{ contrat.locataire.adresse }}{% else %}_____________{% endif %} Ville: {% if contrat.locataire.ville %}{{ contrat.locataire.ville }}{% else %}_____________{% endif %}</p>
-            <p>Tel: {% if contrat.locataire.telephone %}{{ contrat.locataire.telephone }}{% else %}_____________{% endif %}</p>
-        </div>
-        
-        <div class="party-title">Personne garant</div>
-        <div class="party-info">
-            <p><strong>M, Mme {% if contrat.garant_nom %}{{ contrat.garant_nom|upper }}{% else %}_____________{% endif %}</strong></p>
-            <p>Profession: {% if contrat.garant_profession %}{{ contrat.garant_profession }}{% else %}_____________{% endif %}</p>
-            <p>N° CNIB: {% if contrat.garant_cnib %}{{ contrat.garant_cnib }}{% else %}_____________{% endif %}</p>
-            <p>Adresse: {% if contrat.garant_adresse %}{{ contrat.garant_adresse }}{% else %}_____________{% endif %}</p>
-            <p>Tel: {% if contrat.garant_telephone %}{{ contrat.garant_telephone }}{% else %}_____________{% endif %}</p>
-            <p>Pour la location de la maison n°{% if contrat.numero_maison %}{{ contrat.numero_maison }}{% else %}_____{% endif %} Située au secteur/quartier {% if contrat.secteur %}{{ contrat.secteur }}{% elif contrat.propriete.quartier %}{{ contrat.propriete.quartier }}{% else %}_____________{% endif %}</p>
-        </div>
-    </div>
-    
-    <!-- Informations financières -->
-    <div class="financial-info">
-        <div class="detail-title">CONDITIONS FINANCIÈRES</div>
-        <div class="detail-content">
-            <p><strong>loyer mensuel de: {{ contrat.loyer_mensuel_texte|default:"QUARANTE MILLE" }} ({{ contrat.loyer_mensuel_numerique|default:"40000" }}) Francs CFA</strong></p>
-            <p><strong>{{ config.nom_entreprise|default:"KBIS SARL" }}</strong> reconnaît d'avoir reçu la somme <strong>{{ contrat.depot_garantie_texte|default:"CENT VINGT MILLE" }} ({{ contrat.depot_garantie_numerique|default:"120000" }}) Francs CFA</strong> Représentant {{ contrat.nombre_mois_caution|default:"Trois (03)" }} Mois de caution</p>
-            <p><strong>Le paiement mensuel du loyer commence à partir de la fin du mois de: 
-                {% if contrat.mois_debut_paiement %}
-                    {% if "2025" in contrat.mois_debut_paiement or "2026" in contrat.mois_debut_paiement or "2027" in contrat.mois_debut_paiement %}
-                        {{ contrat.mois_debut_paiement }}
-                    {% else %}
-                        {{ contrat.mois_debut_paiement }} 2025
-                    {% endif %}
-                {% else %}
-                    OCTOBRE 2025
-                {% endif %}
-            </strong> <strong>M. Mme, Mlle {{ contrat.locataire.nom }} {{ contrat.locataire.prenom }}</strong> s'engage à payer au plus tard le {{ contrat.jour_paiement|default:"05" }} de chaque mois</p>
-        </div>
-    </div>
-    
-    <!-- Clauses importantes -->
-    <div class="clause-section">
-        <div class="clause-content">
-            <p><strong>M. Mme, Mlle {{ contrat.locataire.nom }} {{ contrat.locataire.prenom }}</strong> sachez que votre caution ne vous sera remboursée à la sortie qu'après avoir libéré la maison, l'avoir remise en état (peinture, plomberie etc.,) tel que décrété sur la page état de lieu résilié et payer vos factures de la SONABEL et de l'ONEA. Dans le cas contraire la caution servira à assurer ces frais et quitter les lieux.</p>
-        </div>
-        
-        <div class="clause-content">
-            <p>Il donne par la même occasion pouvoir à l'agence d'introduire une instance aux fins de l'expulsion du locataire sans aucune autre forme de préavis.</p>
-        </div>
-        
-        <div class="clause-content">
-            <p>Prenez librement vos décisions avant de signer le présent contrat car toute somme versée est remise sans délai au bailleur. En cas de changement d'avis, vous avez 48 heures pour annuler votre contrat auprès de votre agence. Passé ce délai, un (01) mois de loyer sera déduit de votre caution car les maisons confiées à l'agence sont à titre commercial et ne doivent pas rester inoccupées.</p>
-        </div>
-        
-        <div class="clause-content">
-            <p><strong>Résiliation.</strong> Le locataire peut demander la résiliation de ce contrat avec un mois de préavis. La date de remise des clés est fixée au {{ contrat.jour_remise_cles|default:"01" }} du mois suivant pour permettre à votre remplaçant d'accéder à la maison, faute de quoi le mois entier sera dû. L'agence peut résilier ce contrat avec un préavis de trois mois. Le remboursement de la caution sera effectué dans les mêmes conditions.</p>
-        </div>
-    </div>
-    
-    <!-- Section Garant -->
-    <div class="guarantor-section">
-        <div class="guarantor-title">PERSONNE GARANT DU PAIEMENT DES LOYERS</div>
-        
-        <div class="guarantor-info">
-            <p><strong>Je soussigné(e) M. Mme, Mlle {% if contrat.garant_nom %}{{ contrat.garant_nom|upper }}{% else %}_____________{% endif %}</strong></p>
-            <p>N° CNIB: {% if contrat.garant_cnib %}{{ contrat.garant_cnib }}{% else %}_____________{% endif %}</p>
-            <p>Profession: {% if contrat.garant_profession %}{{ contrat.garant_profession }}{% else %}_____________{% endif %}</p>
-            <p>Adresse: {% if contrat.garant_adresse %}{{ contrat.garant_adresse }}{% else %}_____________{% endif %}</p>
-            <p>Tel: {% if contrat.garant_telephone %}{{ contrat.garant_telephone }}{% else %}_____________{% endif %}</p>
-        </div>
-        
-        <div class="guarantor-responsibility">
-            <p><strong>Je me porte garant de la caution solitaire de M. Mme, Mlle {{ contrat.locataire.nom|upper }} {{ contrat.locataire.prenom|upper }}</strong></p>
-            <p>Tel: {% if contrat.locataire.telephone %}{{ contrat.locataire.telephone }}{% else %}_____________{% endif %} locataire de la maison n°{% if contrat.numero_maison %}{{ contrat.numero_maison }}{% else %}_____{% endif %} Située au secteur/quartier {% if contrat.secteur %}{{ contrat.secteur }}{% elif contrat.propriete.quartier %}{{ contrat.propriete.quartier }}{% else %}_____________{% endif %}</p>
-            <p><strong>Le paiement mensuel du loyer de {{ contrat.loyer_mensuel_texte|default:"QUARANTE MILLE" }} ({{ contrat.loyer_mensuel_numerique|default:"40000" }}) franc CFA</strong> qui commence à partir de la fin du {{ contrat.mois_debut_paiement|default:"AOUT 2025" }}</p>
-        </div>
-        
-        <div class="clause-content">
-            <p><strong>En cas de retard de paiement du loyer supérieur à un mois.</strong> Je m'engage à payer leur correspondant à la place du locataire dans un délai d'une semaine dès que je serai avisé du retard de paiement. Ma responsabilité est limitée à six mois (06) mois de loyer, soit la somme de <strong>{{ contrat.montant_garantie_max|default:"240000" }} ({{ contrat.montant_garantie_max_texte|default:"DEUX CENT QUARANTE MILLE" }}) franc CFA</strong></p>
-        </div>
-        
-        <div class="reimbursement-clause">
-            <p><strong>Le paiement sera effectué auprès de la société {{ config.nom_entreprise|default:"KBIS SARL" }} au {{ config.adresse|default:"BP 440 Ouaga Pissy 10050 Ouagadougou" }}. Tel: {{ config.telephone|default:"+226 70 20 64 91 / 79 18 32 32" }}</p>
-        </div>
-        
-        <div class="clause-content">
-            <p><strong>Si en fin de Contrat, cette garantie a été utilisée, et si toute ou une partie de la caution doit être restituée au locataire après remise en état de la maison, elle sera remboursée à M. Mme, Mlle {% if contrat.garant_nom %}{{ contrat.garant_nom }}{% else %}_____________{% endif %} (Personnes garante du paiement des loyers de M. Mme, Mlle {{ contrat.locataire.nom }} {{ contrat.locataire.prenom }} Jusqu'à concurrence des sommes qu'elle aura versées et le reste sera remboursé au locataire.</p>
-        </div>
-        
-        <div class="document-requirement">
-            <p><strong>Une copie de la CNIB du garant doit être jointe à la présente</strong></p>
-        </div>
-    </div>
-    
-    <!-- Note importante -->
-    <div class="important-note">
-        <p><strong>NB: les maisons sont à payer avant de consommer.</strong></p>
-    </div>
-    
-    <!-- Section d'approbation -->
-    <div class="signature-section">
-        <div class="clause-content">
-            <p><strong>LU ET APPROUVÉ BON POUR ACCORD</strong></p>
-        </div>
-        
-        <div class="signature-line">
-            <div class="signature-label">L'agence</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-        
-        <div class="signature-line">
-            <div class="signature-label">Personne Garant</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-        
-        <div class="signature-line">
-            <div class="signature-label">Le locataire</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-    </div>
-    
-    <!-- ÉTAT DES LIEUX INTÉGRÉ -->
+
+    <div class="document-title">Contrat de location</div>
+
+    <!-- ===================== PARTIES ===================== -->
+    <div class="section-title">ENTRE LES SOUSSIGNES :</div>
+
+    <p><strong>La société KBIS SARL : immobilier et construction BP 440 OUAGA PISSY 10050 OUAGADOUGOU</strong> au capital de <strong>1 000 000 de franc CFA RCCM BF OUA 2022 B3778</strong> IFU 00177410S représenté par son gérant Camarade NIKIEMA PATINDE AMADOU TEL : 70206491/79183232 <strong>désigné ci-après le bailleur d'une part</strong></p>
+
+    <p><strong>Et</strong></p>
+
+    <p><strong>{{ donnees.preneur_civilite }} {{ donnees.preneur_nom }}</strong> N° d'identité : <span class="fill">{{ donnees.preneur_cnib|default:"……………………" }}</span> PROFESSION : <span class="fill">{{ donnees.preneur_profession|default:"……………………" }}</span> ADRESSE : <span class="fill">{{ donnees.preneur_adresse|default:"……………………" }}</span> TEL : <span class="fill">{{ donnees.preneur_telephone|default:"……………………" }}</span></p>
+
+    <p><strong>Désigné ci-après le preneur d'autre part ;</strong></p>
+
+    <div class="convenu">Il a été convenu ce qui suit :</div>
+
+    <!-- ===================== ARTICLE 1 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 1</span> : OBJET DE CONTRAT</div>
+    <p>Le bailleur donne en location au preneur le logement : <span class="fill">{{ donnees.logement_designation|default:"……………………" }}</span>, Situé à : <span class="fill">{{ donnees.logement_ville }}</span>, quartier <span class="fill">{{ donnees.logement_quartier|default:"……………………" }}</span> Et destiné exclusivement à usage : <span class="fill">{{ donnees.logement_usage }}</span></p>
+
+    <!-- ===================== ARTICLE 2 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 2</span> : DUREE</div>
+    <p>Le présent contrat est conclu pour une durée de <strong>{{ donnees.duree_texte }} mois renouvelable</strong> automatiquement à compter <strong>du {{ donnees.date_debut|date:"d/m/Y" }}.</strong></p>
+
+    <!-- ===================== ARTICLE 3 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 3</span> : LOYER ET CHARGES</div>
+    <p>Le loyer mensuel est fixé à <strong>{{ donnees.loyer_lettres }} ({{ donnees.loyer_chiffres }}) francs CFA</strong> payable au <strong>plus tard le 05 de chaque mois</strong> au <strong>siège de KBIS SARL</strong> ou par <strong>Mobile money.</strong></p>
+    <p>Tout paiement doit être justifié par un reçu ou une preuve de paiement et le loyer doit être payé avant de consommer.</p>
+
+    <!-- ===================== ARTICLE 4 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 4</span> : DEPOT DE GARANTIE</div>
+    <ul>
+        <li>Pour garantir l'exécution des conditions du présent bail, le preneur devra déposer au bailleur à la prise du logement une somme correspondant à {{ donnees.mois_caution_texte }} mois de loyer. Ce dernier la conservera toute la durée du bail sans qu'elle ne produise des intérêts.</li>
+        <li>La restitution de ce dépôt de garantie au locataire se fera après paiement de tous les loyers dus par lui, et après exécution de toutes les réparations lui incombant à la fin du contrat.</li>
+        <li>Au-delà de deux (02) mois sans restitution, ce montant produit des intérêts au profit du locataire.</li>
+    </ul>
+
+    <!-- ===================== ARTICLE 5 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 5</span> : OBLIGATION DU BAILLEUR</div>
+    <p><strong>Le BAILLEUR s'engage à :</strong></p>
+    <ul>
+        <li>Délivrer le logement en état d'être occupé ;</li>
+        <li>Effectuer les grosses réparations notamment les dégâts qui ne sont pas liés à l'utilisation du preneur mais qui lui incombent conformément à la réglementation applicable.</li>
+    </ul>
+
+    <!-- ===================== ARTICLE 6 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 6</span> : OBLIGATION DU PRENEUR</div>
+    <p><strong>Le PRENEUR s'engage à :</strong></p>
+    <ul>
+        <li>Respecter strictement les rôles et attributions du bailleur.</li>
+        <li>Ne pas prendre des engagements qui ne relèvent pas de ses responsabilités de locataire sauf par accord du bailleur.</li>
+        <li>Toute démarche ou intervention du preneur doit demeurer dans le strict cadre de ses droits et obligations découlant du présent contrat.</li>
+        <li>Ne pas céder son droit au bail ni sous-louer tout ou partie du local faisant l'objet du présent bail.</li>
+        <li>Payer régulièrement le loyer et les charges convenues.</li>
+        <li>Utiliser les lieux en bon père de famille.</li>
+        <li>Maintenir le logement en bon état d'entretien et le rendre à la fin du bail conforme à l'état dans lequel il l'a trouvé au moment de son entrée en jouissance (article 1754 du code civil).</li>
+        <li>Répondre des dégradations résultant de son utilisation, de sa négligence ou de celle des personnes dont il répond.</li>
+        <li>Prendre en charge toutes réparations réputées locatives occasionnées par vétusté (ancienneté) ou par force majeure (article 1755 du code civil).</li>
+        <li>Ne pas effectuer de modification importante des lieux sans l'accord préalable du bailleur.</li>
+        <li>Respecter la désignation du logement et les règles de bon voisinage.</li>
+    </ul>
+
+    <!-- ===================== ARTICLE 7 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 7</span> : RETARD OU DEFAUT DE PAIEMENT</div>
+    <p>Tout retard de paiement constitue un manquement aux obligations du preneur.</p>
+    <p>En cas d'impayé, le bailleur pourra engager les démarches prévues par la réglementation en vigueur pour obtenir le paiement des sommes dues et, le cas échéant, la libération des lieux.</p>
+
+    <!-- ===================== ARTICLE 8 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 8</span> : REVISION DU LOYER</div>
+    <ul>
+        <li>Le bailleur se réserve le droit de réviser le montant du loyer mensuel sous réserve d'en informer préalablement le preneur par écrit.</li>
+        <li>Toute révision du loyer ne prendra effet qu'à l'expiration d'un délai de trois (03) mois à compter de la notification faite au preneur.</li>
+        <li>Le preneur sera ainsi tenu de s'acquitter du nouveau montant du loyer à compter de la date d'entrée en vigueur de la révision.</li>
+    </ul>
+
+    <!-- ===================== ARTICLE 9 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 9</span> : IDENTITE ET PERSONNE A CONTACTER</div>
+    <ul>
+        <li>Le preneur garantit l'exactitude des informations et documents fournis lors de la conclusion du contrat. Il doit présenter une pièce d'identité originale en cours de validité lors de la signature.</li>
+        <li>Le preneur doit également communiquer les coordonnées d'une personne de référence pouvant être contactée en cas d'impossibilité de le joindre. Cette personne doit, de préférence, résider dans la même ville que le logement loué.</li>
+        <li>Personne à contacter :</li>
+    </ul>
+    <p class="contact-line">Nom et Prénom : {{ donnees.contact_nom|upper|default:"……………………………………" }}</p>
+    <p class="contact-line">Lien avec le preneur : {{ donnees.contact_lien|upper|default:"……………………………………" }}</p>
+    <p class="contact-line">Téléphone : {{ donnees.contact_telephone|default:"……………………………………" }}</p>
+    <p class="contact-line">Ville de résidence : {{ donnees.contact_ville|upper|default:"……………………………………" }}</p>
+    <ul>
+        <li>Le preneur garantit l'exactitude des coordonnées communiquées et s'engage à informer le bailleur de tout changement.</li>
+        <li>Toute fausse déclaration ou utilisation de document appartenant à un tiers engage la responsabilité du preneur.</li>
+    </ul>
+
+    <!-- ===================== ARTICLE 10 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 10</span> : RESILIATION ET LIBERATION DES LIEUX</div>
+    <p><strong>Elle pourra survenir dans les cas suivants :</strong></p>
+    <ul>
+        <li><strong>En cas de dénonciation du présent bail, la résiliation peut être obtenue par une lettre recommandée avec accusé de réception adressée par l'une des parties trois (03) mois avant la date de libération des locaux (Bailleur) et deux (02) mois pour le preneur.</strong></li>
+        <li><strong>A défaut du paiement à son échéance d'un seul terme de loyer ou d'exécution d'une seule des conditions ci-dessus, et en cas de dégradation notable du bâtiment du fait du preneur, le présent bail sera résilié de plein droit si bon semble au BAILLEUR, dans les trente (30) jours après une simple mise en demeure de payer ou d'exécuter la condition en question, sans aucune formalité judiciaire.</strong></li>
+        <li>En cas de résiliation forcée provenant du fait du preneur, les loyers versés d'avance appartiendront au bailleur à titre d'indemnité, sans préjudice de son droit à tous autres dommages et intérêts.</li>
+        <li>Si dans ce cas le preneur se refusait à quitter les lieux loués, son expulsion, ainsi que celle de tous les occupants de son chef, pourrait avoir lieu sans délai en vertu d'une simple ordonnance du président du tribunal de grande instance de Ouagadougou, à qui compétence de juridiction est expressément attribuée aux termes des présentes.</li>
+        <li>A son départ, le preneur doit restituer les lieux, les clés et les équipements mis à sa disposition, après l'état des lieux.</li>
+    </ul>
+
+    <!-- ===================== ARTICLE 11 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 11</span> : REGLEMENT DE LITIGES</div>
+    <ul>
+        <li>Les parties privilégieront un règlement amiable de tout différend.</li>
+        <li>A défaut d'accord, le litige sera soumis aux juridictions compétentes conformément à la réglementation en vigueur.</li>
+    </ul>
+
+    <!-- ===================== ARTICLE 12 ===================== -->
     <div class="page-break"></div>
-    <div class="document-title">État des lieux</div>
-    
-    <!-- Tableau de l'état des lieux -->
+    <div class="article-title"><span class="num">ARTICLE 12</span> : ETAT DE LIEUX</div>
+    <ul>
+        <li>Un état des lieux d'entrée est établi contradictoirement entre les parties et annexé au présent contrat.</li>
+        <li>A la fin de la location, un état des lieux de sortie doit être établi afin de constater l'état du logement et les éventuelles dégradations imputables au preneur.</li>
+    </ul>
+
     <table class="etat-table">
-        <thead>
-            <tr>
-                <th class="numero">N°</th>
-                <th class="description">Description</th>
-                <th class="status">OUI</th>
-                <th class="status">V</th>
-                <th class="status">PASSABLE</th>
-                <th class="status">V</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td class="numero">1</td>
-                <td class="description">INDEXE DU COMPTEUR DE SONABEL</td>
-                <td class="status status-oui">OUI</td>
-                <td class="status">V</td>
-                <td class="status"></td>
-                <td class="status"></td>
-            </tr>
-            <tr>
-                <td class="numero">2</td>
-                <td class="description">INDEXE DU COMPTEUR DE L'ONEA</td>
-                <td class="status status-oui">OUI</td>
-                <td class="status">V</td>
-                <td class="status"></td>
-                <td class="status"></td>
-            </tr>
-            <tr>
-                <td class="numero">3</td>
-                <td class="description">ETAT DE LA PEINTURE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-passable">PASSABLE</td>
-                <td class="status"></td>
-            </tr>
-            <tr>
-                <td class="numero">4</td>
-                <td class="description">ETAT DE PEINTURE DES OUVERTURES</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-passable">PASSABLE</td>
-                <td class="status"></td>
-            </tr>
-            <tr>
-                <td class="numero">5</td>
-                <td class="description">PEINTURE DU PLAFOND</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-passable">PASSABLE</td>
-                <td class="status"></td>
-            </tr>
-            <tr>
-                <td class="numero">6</td>
-                <td class="description">ETAT DE CREMONE DE VITRE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-passable">PASSABLE</td>
-                <td class="status"></td>
-            </tr>
-            <tr>
-                <td class="numero">7</td>
-                <td class="description">ETAT DE PRISE ELECTRIQUE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-passable">PASSABLE</td>
-                <td class="status"></td>
-            </tr>
-            <tr>
-                <td class="numero">8</td>
-                <td class="description">NOMBRE DES CLES DU GRAND PORTAIL</td>
-                <td class="status status-oui">OUI</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">9</td>
-                <td class="description">NOMBRE DES CLES DE LA PORTE DU SALON</td>
-                <td class="status status-oui">OUI</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">10</td>
-                <td class="description">NOMBRE DES CLES ISO PLANES</td>
-                <td class="status status-oui">OUI</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">11</td>
-                <td class="description">PORTE RIDEAU</td>
-                <td class="status status-oui">OUI</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">12</td>
-                <td class="description">NOMBRE DES CLES DU PLACARD</td>
-                <td class="status status-oui">OUI</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">13</td>
-                <td class="description">NOMBRE DE REGLETTES</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">14</td>
-                <td class="description">NOMBRE DE VEILLEUSE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">15</td>
-                <td class="description">NOMBRE DE VENTILATEURS</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">16</td>
-                <td class="description">ROBINETS DE LA CUISINE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">17</td>
-                <td class="description">LES DES PLACARDS DE LA CUISINE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">18</td>
-                <td class="description">ETAT DE LA SONNERIE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">19</td>
-                <td class="description">LES WC</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">20</td>
-                <td class="description">LES LAVABOS</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">21</td>
-                <td class="description">LE MIROIR</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">22</td>
-                <td class="description">FLEXIBLE DE DOUCHE (COLONNE)</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">23</td>
-                <td class="description">LES ACCESSOIRES</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">24</td>
-                <td class="description">LAMPES SANITAIRE</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-            <tr>
-                <td class="numero">25</td>
-                <td class="description">CHAUFFE-EAU</td>
-                <td class="status status-ok">OK</td>
-                <td class="status">V</td>
-                <td class="status status-non">NON</td>
-                <td class="status">V</td>
-            </tr>
-        </tbody>
+        <tr><td class="numero" width="5%">1</td><td class="description" width="49%">COMPTEUR SONABEL</td><td class="choix" width="14%">OUI</td><td class="case" width="9%"></td><td class="choix" width="14%"></td><td class="case" width="9%"></td></tr>
+        <tr><td class="numero">2</td><td class="description">COMPTEUR ONEA</td><td class="choix">OUI</td><td class="case"></td><td class="choix"></td><td class="case"></td></tr>
+        <tr><td class="numero">3</td><td class="description">ETAT DE LA PEINTURE</td><td class="choix">SIMPLE</td><td class="case"></td><td class="choix">LAVABLE</td><td class="case"></td></tr>
+        <tr><td class="numero">4</td><td class="description">ETAT DE PEINTURE DES OUVERTURES</td><td class="choix">BON</td><td class="case"></td><td class="choix">PASSABLE</td><td class="case"></td></tr>
+        <tr><td class="numero">5</td><td class="description">PEINTURE DU PLAFOND</td><td class="choix">BON</td><td class="case"></td><td class="choix">PASSABLE</td><td class="case"></td></tr>
+        <tr><td class="numero">6</td><td class="description">ETAT DE CREMONE DE VITRE</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">7</td><td class="description">ETAT DES PRISES ELECTRIQUES</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">8</td><td class="description">SERRURE DU GRAND PORTAIL</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">9</td><td class="description">SERRURE DE LA PORTE DU SALON</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">10</td><td class="description">CLE DES ISOPLANES</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">11</td><td class="description">PORTE RIDEAU</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">12</td><td class="description">CLES DU PLACARD</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">13</td><td class="description">ETAT DES REGLETTES</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">14</td><td class="description">ETAT DES VEILLEUSES</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">15</td><td class="description">ETAT DES VENTILATEURS</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">16</td><td class="description">ROBINETS DE LA CUISINE</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">17</td><td class="description">ETAT DES PLACARDS DE LA CUISINE</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">18</td><td class="description">ETAT DE LA SONNERIE</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">19</td><td class="description">LES WC</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">20</td><td class="description">LES LAVABOS</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">21</td><td class="description">LES ACCESSOIRES (porte savon, porte serviette, porte papier de toilette, colonne de douche, miroir, support tv)</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">22</td><td class="description">LAMPES SANITAIRES</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">23</td><td class="description">CHAUFFE-EAU</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
+        <tr><td class="numero">24</td><td class="description">CLIMATISEUR (entretien et nombre)</td><td class="choix">OUI</td><td class="case"></td><td class="choix">NON</td><td class="case"></td></tr>
     </table>
-    
-    <!-- Section Observation -->
-    <div class="observation-section">
-        <div class="observation-title">Observation</div>
-        <div class="observation-box">
-            <!-- Zone pour les observations -->
-        </div>
-    </div>
-    
-    <!-- Section Engagement -->
-    <div class="engagement-section">
-        <div class="engagement-title">Engagement</div>
-        <div class="engagement-content">
-            <p>Je soussigné(e) <strong>{{ contrat.locataire.nom }} {{ contrat.locataire.prenom }}</strong> reconnaît avoir loué une maison, avec la société <strong>{{ config.nom_entreprise|default:"KBIS SARL" }}</strong> le {{ contrat.date_signature|date:"d/m/Y" }} Et je m'engage à respecter le délai du paiement de mon loyer prévu au plus tard le <strong>05 de chaque mois</strong>, je reconnais que la réfection des différents points cités ci-dessus sont à ma charge au moment de libérer la maison.</p>
-        </div>
-    </div>
-    
-    <!-- Section d'approbation État des lieux -->
-    <div class="approval-section">
-        <div class="approval-text">Lu et approuvé bon pour accord</div>
-    </div>
-    
-    <!-- Section de signature État des lieux -->
-    <div class="signature-section">
-        <div class="signature-line">
-            <div class="signature-label">L'agence</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-        
-        <div class="signature-line">
-            <div class="signature-label">Le locataire</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-        
-        <div class="signature-line">
-            <div class="signature-label">Personne Garant</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-    </div>
-    
-    <!-- GARANTIE INTÉGRÉE -->
-    <div class="page-break"></div>
-    <div class="location-date">
-        Fait en deux exemplaires à {{ config.ville|default:"Ouagadougou" }}, le {{ contrat.date_signature|date:"d/m/Y" }}
-    </div>
-    
-    <!-- Exigence documentaire -->
-    <div class="document-requirement">
-        <p><strong>Une copie de la CNIB du garant doit être jointe à la présente</strong></p>
-    </div>
-    
-    <!-- Message de remerciement -->
-    <div class="clause-content" style="text-align: center; margin: 30px 0;">
-        <p><strong>Merci pour votre compréhension</strong></p>
-    </div>
-    
-    <!-- Section de signature Garantie -->
-    <div class="signature-section">
-        <div class="signature-line">
-            <div class="signature-label">L'agence</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-        
-        <div class="signature-line">
-            <div class="signature-label">Le locataire</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-        
-        <div class="signature-line">
-            <div class="signature-label">Personne Garant</div>
-            <div style="height: 50px; border-bottom: 1px solid #000;"></div>
-        </div>
-    </div>
-    
-    <!-- Pied de page dynamique - Version mise à jour -->
+
+    <div class="observation-title">Observation</div>
+    <table class="observation-box" cellpadding="0" cellspacing="0"><tr><td style="height: 70px;">&nbsp;</td></tr></table>
+
+    <!-- ===================== ARTICLE 13 ===================== -->
+    <div class="article-title"><span class="num">ARTICLE 13</span> : SIGNATURES</div>
+    <p>Le présent contrat est établi en deux exemplaires originaux, un pour chaque partie qui reconnaît en avoir pris connaissance et en accepter les termes et conditions.</p>
+
+    <p style="margin-top: 14px;"><strong>Fait à {{ config.ville|default:"Ouagadougou" }}, le {{ contrat.date_signature|date:"d/m/Y" }}</strong></p>
+
+    <table class="signature-table">
+        <tr>
+            <td style="text-align: left;">LE PRENEUR</td>
+            <td style="text-align: right;">L'AGENCE</td>
+        </tr>
+    </table>
+
     <div class="footer">
-        <p><strong>{{ config.nom_entreprise|default:"KBIS SARL" }}</strong> - {{ config.adresse_complete|default:"BP 440 Ouaga Pissy 10050, Ouagadougou, Burkina Faso" }} - Tel: {{ config.telephone_complet|default:"+226 70 20 64 91 / 79 18 32 32" }} - Email: {{ config.email|default:"kbissarl2022@gmail.com" }}</p>
+        <strong>KBIS SARL</strong> - BP 440 Ouaga Pissy 10050 Ouagadougou, Burkina Faso - Tel : +226 70 20 64 91 / 79 18 32 32 - Email : {{ config.email|default:"kbissarl2022@gmail.com" }} - Contrat N° {{ contrat.numero_contrat }}
     </div>
-    </div> <!-- Fin du content-wrapper -->
 </body>
 </html>
-

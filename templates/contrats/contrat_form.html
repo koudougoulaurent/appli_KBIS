@@ -606,6 +606,17 @@
                             {{ form.date_fin|as_crispy_field }}
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            {{ form.duree_contrat_mois|as_crispy_field }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ form.usage_logement|as_crispy_field }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ form.designation_logement|as_crispy_field }}
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Section 3: Conditions financières -->
@@ -915,6 +926,33 @@
                         </div>
                         <div class="col-md-6">
                             <!-- Champ vide pour l'alignement -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4.5: Personne à contacter (Article 9 du contrat) -->
+                <div class="form-section">
+                    <h3><i class="bi bi-telephone me-2"></i>Personne à contacter</h3>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Personne de référence à joindre si le locataire est injoignable,
+                        de préférence résidant dans la même ville que le logement loué.
+                        Ces informations figurent à l'article 9 du contrat de location.
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.contact_nom|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.contact_lien|as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.contact_telephone|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.contact_ville|as_crispy_field }}
                         </div>
                     </div>
                 </div>

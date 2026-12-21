@@ -54,7 +54,27 @@
                     <p><strong>Téléphone:</strong> {{ contrat.locataire.telephone }}</p>
                 </div>
             </div>
-            
+
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <h6>Objet et durée du bail</h6>
+                    <p><strong>Logement:</strong> {{ contrat.designation_logement|default:"(type du bien)" }}</p>
+                    <p><strong>Usage:</strong> {{ contrat.get_usage_logement_display }}</p>
+                    <p><strong>Durée:</strong> {{ contrat.duree_contrat_mois }} mois renouvelable</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Personne à contacter</h6>
+                    {% if contrat.contact_nom or contrat.contact_telephone %}
+                    <p><strong>Nom:</strong> {{ contrat.contact_nom|default:"-" }}</p>
+                    <p><strong>Lien avec le preneur:</strong> {{ contrat.contact_lien|default:"-" }}</p>
+                    <p><strong>Téléphone:</strong> {{ contrat.contact_telephone|default:"-" }}</p>
+                    <p><strong>Ville:</strong> {{ contrat.contact_ville|default:"-" }}</p>
+                    {% else %}
+                    <p class="text-muted">Non renseignée (à compléter via « Modifier »)</p>
+                    {% endif %}
+                </div>
+            </div>
+
             <!-- Actions -->
             <div class="mt-4">
                 <h6>Actions</h6>

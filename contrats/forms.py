@@ -105,6 +105,8 @@ class ContratForm(forms.ModelForm):
             'jour_paiement', 'mode_paiement', 'notes',
             'garant_nom', 'garant_profession', 'garant_adresse', 
             'garant_telephone', 'garant_cnib',
+            'designation_logement', 'usage_logement', 'duree_contrat_mois',
+            'contact_nom', 'contact_lien', 'contact_telephone', 'contact_ville',
             'creer_paiement_caution', 'creer_paiement_avance',
             'date_paiement_caution', 'date_paiement_avance'
         ]
@@ -179,6 +181,33 @@ class ContratForm(forms.ModelForm):
             'garant_cnib': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Numéro CNIB du garant'
+            }),
+            'designation_logement': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex : villa 3 pièces, chambre-salon...'
+            }),
+            'usage_logement': forms.Select(attrs={
+                'class': 'form-select'
+            }),
+            'duree_contrat_mois': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'min': '1'
+            }),
+            'contact_nom': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nom et prénom de la personne à contacter'
+            }),
+            'contact_lien': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex : frère, collègue, conjoint...'
+            }),
+            'contact_telephone': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Téléphone de la personne à contacter'
+            }),
+            'contact_ville': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ville de résidence'
             }),
         }
     

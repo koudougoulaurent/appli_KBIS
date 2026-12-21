@@ -147,6 +147,55 @@ class Contrat(models.Model):
         verbose_name=_("Numéro CNIB du garant")
     )
     
+    # Personne à contacter (Article 9 du contrat de location)
+    contact_nom = models.CharField(
+        max_length=150,
+        blank=True,
+        verbose_name=_("Personne à contacter - Nom et prénom")
+    )
+    contact_lien = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name=_("Personne à contacter - Lien avec le preneur"),
+        help_text=_("Ex : frère, collègue, conjoint...")
+    )
+    contact_telephone = models.CharField(
+        max_length=30,
+        blank=True,
+        verbose_name=_("Personne à contacter - Téléphone")
+    )
+    contact_ville = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name=_("Personne à contacter - Ville de résidence")
+    )
+
+    # Objet et durée du bail (Articles 1 et 2 du contrat de location)
+    USAGE_LOGEMENT_CHOICES = [
+        ('habitation', _("d'habitation")),
+        ('commercial', _("commercial")),
+        ('professionnel', _("professionnel")),
+        ('mixte', _("mixte (habitation et professionnel)")),
+    ]
+    usage_logement = models.CharField(
+        max_length=20,
+        choices=USAGE_LOGEMENT_CHOICES,
+        default='habitation',
+        verbose_name=_("Usage du logement")
+    )
+    designation_logement = models.CharField(
+        max_length=150,
+        blank=True,
+        verbose_name=_("Désignation du logement"),
+        help_text=_("Ex : villa 3 pièces, chambre-salon... Laissez vide pour utiliser le type du bien.")
+    )
+    duree_contrat_mois = models.PositiveIntegerField(
+        default=3,
+        validators=[MinValueValidator(1)],
+        verbose_name=_("Durée du contrat (mois)"),
+        help_text=_("Durée initiale du bail, renouvelable automatiquement")
+    )
+
     # Informations de la propriété pour le contrat
     numero_maison = models.CharField(
         max_length=20,
